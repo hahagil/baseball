@@ -2,12 +2,22 @@
 
 using namespace std;
 
+struct GuessResult {
+	bool solved;
+	int strikes;
+	int balls;
+};
+
 class Baseball {
 public:
-	void guess(const string& guessNumber) {
+	GuessResult guess(const string& guessNumber) {
 		assertIllegalArgument(guessNumber);
+
+		if (guessNumber == question)
+			return { true, 3, 0 };
+
+		return { false, 0, 0 };
 	}
-private:
 	void assertIllegalArgument(const string& guessNumber) {
 		if (guessNumber.length() != 3)
 			throw length_error("Must be three numbers.");
@@ -26,4 +36,10 @@ private:
 			return true;
 		return false;
 	}
+
+	Baseball(const string& question) : question(question) {
+	}
+
+private:
+	string question;
 };
